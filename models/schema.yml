@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: stg_invoice_lines
+    columns:
+      - name: line_id
+        tests: [unique, not_null]
+      - name: invoice
+        tests: [not_null]
+      - name: invoiced_at
+        tests: [not_null]
+      - name: customer_id
+        description: Missing on a large share of lines; those lines cannot enter a customer-level test.
+        tests:
+          - not_null:
+              config: {severity: warn}
+  - name: customer_day
+    columns:
+      - name: customer_id
+        tests: [not_null]
+      - name: day
+        tests: [not_null]
+  - name: experiment_panel
+    columns:
+      - name: start_date
+        tests: [not_null]
+      - name: customer_id
+        tests: [not_null]
+  - name: cohort_retention
+    columns:
+      - name: share_active
+        tests: [not_null]
+  - name: repeat_funnel
+    columns:
+      - name: first_month
+        tests: [unique, not_null]

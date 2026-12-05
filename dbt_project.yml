@@ -1,0 +1,13 @@
+name: ecommerce_ab
+version: "1.0"
+profile: ecommerce_ab
+model-paths: ["models"]
+test-paths: ["tests"]
+vars:
+  raw_parquet: data/online_retail_ii.parquet
+  first_start: "2010-06-07"   # first Monday with 182 days of history (data starts 2009-12-01)
+  last_start: "2011-11-07"    # last Monday whose 28-day window ends inside the data (2011-12-09)
+  frozen_from: "2011-01-01"   # starts from here on are the frozen evaluation set
+models:
+  ecommerce_ab:
+    +materialized: table

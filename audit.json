@@ -1,0 +1,194 @@
+{
+  "total_lines": 1067371,
+  "total_gross_revenue": 20813918.43,
+  "sheets": [
+    {
+      "sheet": "Year 2009-2010",
+      "lines": 525461,
+      "first": "2009-12-01 07:45:00",
+      "last": "2010-12-09 20:01:00"
+    },
+    {
+      "sheet": "Year 2010-2011",
+      "lines": 541910,
+      "first": "2010-12-01 08:26:00",
+      "last": "2011-12-09 12:50:00"
+    }
+  ],
+  "issues": [
+    {
+      "issue": "Line repeated in both yearly sheets (overlap)",
+      "lines": 22523,
+      "share_of_lines": 0.021101378995681912,
+      "revenue": 377488.45,
+      "decision": "counted once (2009-2010 copy kept)"
+    },
+    {
+      "issue": "No customer ID",
+      "lines": 243007,
+      "share_of_lines": 0.22766872999172733,
+      "revenue": 2638958.18,
+      "decision": "out of the experiment population; share reported"
+    },
+    {
+      "issue": "Cancellation line (invoice starts with C)",
+      "lines": 19494,
+      "share_of_lines": 0.018263565339511754,
+      "revenue": -1526667.86,
+      "decision": "kept: net revenue = orders minus cancellations"
+    },
+    {
+      "issue": "Bad-debt adjustment (invoice starts with A)",
+      "lines": 6,
+      "share_of_lines": 5.621288193139968e-06,
+      "revenue": -147614.08,
+      "decision": "excluded (not a sale)"
+    },
+    {
+      "issue": "Non-product stock code (postage, fees, manual, samples...)",
+      "lines": 6093,
+      "share_of_lines": 0.005708418160133637,
+      "revenue": -95225.44,
+      "decision": "excluded from revenue metrics"
+    },
+    {
+      "issue": "Price = 0",
+      "lines": 6202,
+      "share_of_lines": 0.005810538228975679,
+      "revenue": 0.0,
+      "decision": "kept (no revenue effect)"
+    },
+    {
+      "issue": "Price < 0",
+      "lines": 5,
+      "share_of_lines": 4.684406827616639e-06,
+      "revenue": -158676.14,
+      "decision": "excluded (only bad-debt adjustments)"
+    },
+    {
+      "issue": "Negative quantity without a C invoice",
+      "lines": 3457,
+      "share_of_lines": 0.0032387988806141443,
+      "revenue": 0.0,
+      "decision": "no customer ID -> already outside the population"
+    },
+    {
+      "issue": "Missing description",
+      "lines": 4382,
+      "share_of_lines": 0.0041054141437232225,
+      "revenue": 0.0,
+      "decision": "kept (stock code is the key)"
+    },
+    {
+      "issue": "Exact repeat of a line within the same invoice",
+      "lines": 11812,
+      "share_of_lines": 0.01106644268956155,
+      "revenue": 54228.42,
+      "decision": "kept for now; sensitivity check (could be two scans of one item)"
+    }
+  ],
+  "top_non_product_codes": [
+    {
+      "stock_code": "DOT",
+      "lines": 1446,
+      "revenue": 322647.47
+    },
+    {
+      "stock_code": "AMAZONFEE",
+      "lines": 43,
+      "revenue": -260763.58
+    },
+    {
+      "stock_code": "B",
+      "lines": 6,
+      "revenue": -147614.08
+    },
+    {
+      "stock_code": "POST",
+      "lines": 2122,
+      "revenue": 112341.0
+    },
+    {
+      "stock_code": "M",
+      "lines": 1421,
+      "revenue": -82796.32
+    },
+    {
+      "stock_code": "BANK CHARGES",
+      "lines": 102,
+      "revenue": -35562.63
+    },
+    {
+      "stock_code": "D",
+      "lines": 177,
+      "revenue": -13484.54
+    },
+    {
+      "stock_code": "C2",
+      "lines": 282,
+      "revenue": 13386.0
+    }
+  ],
+  "largest_lines": [
+    {
+      "invoice": "581483",
+      "invoiced_at": "2011-12-09 09:15:00",
+      "customer_id": 16446,
+      "stock_code": "23843",
+      "quantity": 80995,
+      "price": 2.08,
+      "revenue": 168469.6
+    },
+    {
+      "invoice": "C581484",
+      "invoiced_at": "2011-12-09 09:27:00",
+      "customer_id": 16446,
+      "stock_code": "23843",
+      "quantity": -80995,
+      "price": 2.08,
+      "revenue": -168469.6
+    },
+    {
+      "invoice": "541431",
+      "invoiced_at": "2011-01-18 10:01:00",
+      "customer_id": 12346,
+      "stock_code": "23166",
+      "quantity": 74215,
+      "price": 1.04,
+      "revenue": 77183.6
+    },
+    {
+      "invoice": "C541433",
+      "invoiced_at": "2011-01-18 10:17:00",
+      "customer_id": 12346,
+      "stock_code": "23166",
+      "quantity": -74215,
+      "price": 1.04,
+      "revenue": -77183.6
+    },
+    {
+      "invoice": "A506401",
+      "invoiced_at": "2010-04-29 13:36:00",
+      "customer_id": null,
+      "stock_code": "B",
+      "quantity": 1,
+      "price": -53594.36,
+      "revenue": -53594.36
+    },
+    {
+      "invoice": "A516228",
+      "invoiced_at": "2010-07-19 11:24:00",
+      "customer_id": null,
+      "stock_code": "B",
+      "quantity": 1,
+      "price": -44031.79,
+      "revenue": -44031.79
+    }
+  ],
+  "population": {
+    "customers": 5876,
+    "net_product_revenue_identified": 16411916.58,
+    "share_of_net_product_revenue": 0.8646894286090481
+  },
+  "multi_country_customers": 13
+}
